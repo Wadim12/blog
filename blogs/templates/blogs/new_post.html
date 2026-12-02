@@ -1,0 +1,14 @@
+{% extends 'blogs/base.html' %}
+{% load bootstrap4 %}
+
+{% block title %}Новая публикация{% endblock %}
+
+{% block content %}
+  <h1 class="h3 mb-3">Новая публикация</h1>
+  <form method="post" action="{% url 'blogs:new_post' %}">
+    {% csrf_token %}
+    {% bootstrap_form form %}
+    <button type="submit" class="btn btn-primary">Опубликовать</button>
+    <a href="{% url 'blogs:index' %}" class="btn btn-link">Отмена</a>
+  </form>
+{% endblock %}

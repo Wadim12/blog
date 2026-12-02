@@ -1,0 +1,19 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+  <article class="card">
+    <div class="card-header">
+      <h1 class="h4 mb-1 text-break">{{ post.title }}</h1>
+      <small class="text-muted">{{ post.owner.username }} · {{ post.date_added|date:"d.m.Y H:i" }}</small>
+    </div>
+    <div class="card-body">
+      <p class="card-text text-break">{{ post.text|linebreaksbr }}</p>
+      {% if post.owner == user %}
+        <a href="{% url 'blogs:edit_post' post.id %}" class="btn btn-sm btn-outline-secondary">Редактировать</a>
+      {% endif %}
+      <a href="{% url 'blogs:index' %}" class="btn btn-sm btn-link">← Ко всем публикациям</a>
+    </div>
+  </article>
+{% endblock %}
